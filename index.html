@@ -162,15 +162,15 @@
   <!-- Container cánh hoa rơi -->
   <div id="petal-layer" aria-hidden="true"></div>
 
-  <!-- Thanh điều khiển nổi gọn gàng (đổi xưng hô + nhạc nền) -->
+  <!-- Thanh điều khiển nổi gọn gàng (đổi Nơi bí mật + nhạc nền) -->
   <header class="fixed top-3 right-3 sm:top-5 sm:right-5 z-40 flex items-center gap-2">
     <button
       id="pronoun-toggle"
       type="button"
-      title="Đổi cách xưng hô"
+      title="Đổi cách Nơi bí mật"
       class="px-3.5 py-2 rounded-full bg-white/85 backdrop-blur-md border border-roseDeep/20 text-xs sm:text-sm font-medium text-ink shadow-sm hover:bg-roseSoft/30 transition active:scale-95"
     >
-      Xưng hô: <span id="pronoun-label" class="text-roseDeep font-semibold">Anh / Em</span>
+      Nơi bí mật: <span id="pronoun-label" class="text-roseDeep font-semibold">Anh / Em</span>
     </button>
     <button
       id="audio-toggle"
@@ -465,6 +465,18 @@
         <!-- Ô nhập tên & lời nhắn tùy chọn trước khi bấm Đồng ý -->
         <div class="mt-7 max-w-md mx-auto text-left space-y-3">
           <div>
+            <label for="reply-name" class="block text-xs font-medium text-ink/70 mb-1">
+              Dòng này để trống <span class="pron-you">nha</span> (...)
+            </label>
+            <input
+              id="reply-name"
+              type="text"
+              maxlength="80"
+              placeholder="..."
+              class="w-full px-4 py-2.5 rounded-2xl bg-cream/70 border border-roseDeep/20 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-roseDeep/30"
+            />
+          </div>
+          <div>
             <label for="reply-message" class="block text-xs font-medium text-ink/70 mb-1">
               Lời nhắn gửi lại (tùy chọn)
             </label>
@@ -553,44 +565,46 @@
         provider: 'formspree', // 'formspree' | 'web3forms' | 'webhook'
         endpoint: 'https://formspree.io/f/mqpbddja',          // VD: 'https://formspree.io/f/xyzabcde'
         web3formsAccessKey: '', // Chỉ dùng khi provider === 'web3forms'
-        fallbackEmail: '',     // VD: 'ban@example.com' (dùng cho nút mailto)
+        fallbackEmail: 'kinn280405@gmail.com',     // VD: 'ban@example.com' (dùng cho nút mailto)
         timeoutMs: 9000,
       };
 
-      // --- 1. Xưng hô & Nội dung thư theo đúng ảnh gốc ---
+      // --- 1. Nơi bí mật & Nội dung thư theo đúng ảnh gốc ---
       const PRONOUN_SETS = {
         ae: {
-          label: 'Anh / Em',
+          label: 'Anh và Em',
           me: 'anh',
           meCap: 'Anh',
           you: 'em',
           youCap: 'Em',
           lines: [
-            'Hãy em cho anh cơ hội nhé...',
+            'Hay em cho anh cơ hội nhé...',
             'Anh nghiêm túc muốn trở thành một phần trong cuộc sống của em.',
             'Anh sẽ nỗ lực để được bên cạnh em!',
             'Với bất cứ điều kiện gì.',
             'Chúng ta đã làm xong phần khó nhất đó chính là tìm thấy nhau trong hàng triệu người.',
             'Bây giờ thì hãy làm điều dễ nhất là đừng bao giờ mất nhau.',
             'Anh muốn được mơ mộng nhiều hơn về mối quan hệ này.',
-            'Sau khi ghi hết những dòng này dù có nhận được câu trả lời như nào anh cũng không hối tiếc.',
+            'Sau khi ghi hết những dòng này, dù có nhận được câu trả lời như nào anh cũng sẽ hết lòng đón nhận.',
             'Anh yêu em. ♡',
           ],
         },
         tc: {
-          label: 'Tớ / Cậu',
-          me: 'tớ',
-          meCap: 'Tớ',
-          you: 'cậu',
-          youCap: 'Cậu',
+          label: '2 người hâm',
+          me: 'anh',
+          meCap: 'Anh',
+          you: 'em',
+          youCap: 'Em',
           lines: [
-            'Hãy cậu cho tớ cơ hội nhé...',
-            'Tớ nghiêm túc muốn trở thành một phần trong cuộc sống của cậu.',
-            'Tớ sẽ nỗ lực để được bên cạnh cậu!',
-            'Không lý do.',
+            'Hay em cho anh cơ hội nhé...',
+            'Anh nghiêm túc muốn trở thành một phần trong cuộc sống của em.',
+            'Anh sẽ nỗ lực để được bên cạnh em!',
+            'Với bất cứ điều kiện gì.',
             'Chúng ta đã làm xong phần khó nhất đó chính là tìm thấy nhau trong hàng triệu người.',
             'Bây giờ thì hãy làm điều dễ nhất là đừng bao giờ mất nhau.',
-            'Tớ thích cậu. ♡',
+            'Anh muốn được mơ mộng nhiều hơn về mối quan hệ này.',
+            'Sau khi ghi hết những dòng này, dù có nhận được câu trả lời như nào anh cũng sẽ hết lòng đón nhận.',
+            'Anh yêu em. ♡',
           ],
         },
       };
@@ -902,7 +916,7 @@
           'Phản hồi: ĐỒNG Ý ♡',
           `Tên/Biệt danh: ${payload.name || '(không nhập)'}`,
           `Lời nhắn: ${payload.message || '(không nhập)'}`,
-          `Xưng hô: ${payload.pronounLabel}`,
+          `Nơi bí mật: ${payload.pronounLabel}`,
           `Thời gian: ${payload.timestamp}`,
           `Trang: ${payload.pageUrl}`,
         ].join('\n');
