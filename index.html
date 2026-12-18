@@ -871,7 +871,7 @@
       // Dự phòng: mở sẵn email soạn tay nếu request bị chặn
       const subject = encodeURIComponent("Phản hồi: Đồng ý");
       const body = encodeURIComponent(`Lựa chọn: Đồng ý\nTên: ${payload.name}\nLời nhắn: ${payload.note}`);
-      statusEl.innerHTML = `Không gửi tự động được. Bạn có thể <a href="mailto:EMAIL_CUA_BAN?subject=${subject}&body=${body}">gửi qua email</a>.`;
+      statusEl.innerHTML = `Không gửi tự động được. Bạn có thể <a href="mailto:kinn280405@gmail.com?subject=${subject}&body=${body}">gửi qua email</a>.`;
       btnAgree.disabled = false;
     }
   });
