@@ -267,7 +267,7 @@
           <p class="text-xs uppercase tracking-wider text-ink/55 font-medium">Tình cảm</p>
           <p class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">Không thể đong đếm</p>
           <p class="mt-3 text-sm text-ink/70 leading-relaxed">
-            Nỗ lực để được ở bên cạnh <span class="pron-you">em</span> dù với bất kể chuyện gì xảy ra.
+            Nỗ lực để được ở bên cạnh <span class="pron-you">em</span> dù cho bất cứ điều gì xảy ra.
           </p>
         </div>
       </div>
@@ -456,7 +456,7 @@
       <div class="rounded-[2.25rem] bg-white/85 backdrop-blur-md border border-roseDeep/20 px-6 py-12 sm:px-12 sm:py-16 text-center shadow-lg shadow-roseDeep/5 relative overflow-hidden">
         <p class="text-xs uppercase tracking-[0.2em] text-roseDeep font-semibold mb-3">Mục 03</p>
         <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink">
-          <span class="pron-you-cap">Em</span> có cho <span class="pron-me">anh</span> cơ hội không?
+          <span class="pron-you-cap">Em</span> hãy cho <span class="pron-me">anh</span> cơ hội nhé!
         </h2>
         <p class="mt-3 text-ink/70 text-sm sm:text-base max-w-lg mx-auto">
           Dù câu trả lời thế nào, cảm ơn <span class="pron-you">em</span> đã đọc đến tận dòng cuối cùng.
@@ -549,42 +549,13 @@
       //   3. Webhook (Make/Zapier/Discord/n8n...): đặt endpoint = 'https://...'
       // - Nếu để trống endpoint: hệ thống sẽ báo cần cấu hình và bật fallback copy / mailto.
       // =====================================================================
-      const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpbddja"; // Thay đúng ID của bạn
-
-async function sendConsentToFormspree(payload) {
-  if (!FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID")) {
-    throw new Error("Chưa cấu hình FORMSPREE_ENDPOINT.");
-  }
-
-  const formData = new FormData();
-  formData.append("choice", payload.choice || "Đồng ý");
-  formData.append("name", payload.name || "");
-  formData.append("message", payload.message || "");
-  formData.append("pronoun", payload.pronoun || "");
-  formData.append("page_url", window.location.href);
-  // Tùy chọn: đặt subject nếu form của bạn hỗ trợ
-  formData.append("_subject", "Phản hồi Đồng ý từ trang thư GitHub Pages");
-
-  const res = await fetch(FORMSPREE_ENDPOINT, {
-    method: "POST",
-    body: formData,
-    headers: {
-      "Accept": "application/json"
-    }
-  });
-
-  let data = {};
-  try {
-    data = await res.json();
-  } catch (_) {}
-
-  if (!res.ok) {
-    const detail = data?.errors?.map(e => e.message).join(", ") || `HTTP ${res.status}`;
-    throw new Error(detail);
-  }
-
-  return data;
-}
+      const NOTIFICATION_CONFIG = {
+        provider: 'formspree', // 'formspree' | 'web3forms' | 'webhook'
+        endpoint: 'https://formspree.io/f/mqpbddja',          // VD: 'https://formspree.io/f/xyzabcde'
+        web3formsAccessKey: '', // Chỉ dùng khi provider === 'web3forms'
+        fallbackEmail: '',     // VD: 'ban@example.com' (dùng cho nút mailto)
+        timeoutMs: 9000,
+      };
 
       // --- 1. Xưng hô & Nội dung thư theo đúng ảnh gốc ---
       const PRONOUN_SETS = {
@@ -595,15 +566,14 @@ async function sendConsentToFormspree(payload) {
           you: 'em',
           youCap: 'Em',
           lines: [
-            'Hay em cho anh cơ hội nhé...',
+            'Hãy em cho anh cơ hội nhé...',
             'Anh nghiêm túc muốn trở thành một phần trong cuộc sống của em.',
             'Anh sẽ nỗ lực để được bên cạnh em!',
             'Với bất cứ điều kiện gì.',
             'Chúng ta đã làm xong phần khó nhất đó chính là tìm thấy nhau trong hàng triệu người.',
-            'Bây giờ thì hãy làm điều dễ nhất là đừng bao giờ để lỡ mất nhau.',
+            'Bây giờ thì hãy làm điều dễ nhất là đừng bao giờ mất nhau.',
             'Anh muốn được mơ mộng nhiều hơn về mối quan hệ này.',
-            'Sau khi ghi hết những dòng này, dù có nhận được câu trả lời như nào anh cũng không hối tiếc, anh vẫn sẽ vui vẻ đón nhận.',
-            'Chỉ trách tự mình quá đa tình.',
+            'Sau khi ghi hết những dòng này dù có nhận được câu trả lời như nào anh cũng không hối tiếc.',
             'Anh yêu em. ♡',
           ],
         },
