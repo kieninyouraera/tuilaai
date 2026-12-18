@@ -42,52 +42,6 @@
       --bg-cream: #faf6f0;
       --rose-clip: #ec4899;
     }
-    <script>
-  // Thay YOUR_FORM_ID bằng mã form bạn tạo trên Formspree (ví dụ: xqazplmn)
-  const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpbddja";
-
-  async function guiDapAn(luaChon, ghiChuThem = "") {
-    const payload = {
-      dap_an: luaChon,
-      ghi_chu: ghiChuThem,
-      thoi_gian: new Date().toLocaleString("vi-VN"),
-      trang: window.location.href
-    };
-
-    // 1. Lưu tạm ở trình duyệt để tránh mất nếu mạng chập chờn
-    try {
-      localStorage.setItem("crush_reply", JSON.stringify(payload));
-    } catch (_) {}
-
-    // 2. Gửi về Formspree (dùng keepalive để không bị hủy khi chuyển trang)
-    if (!FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID")) {
-      try {
-        await fetch(FORMSPREE_ENDPOINT, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify(payload),
-          keepalive: true
-        });
-      } catch (err) {
-        console.error("Gửi thất bại:", err);
-      }
-    }
-  }
-
-  // Ví dụ gắn cho các nút có thuộc tính data-answer="..."
-  document.querySelectorAll("[data-answer]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const dapAn = btn.getAttribute("data-answer");
-      const inputGhiChu = document.querySelector("#note-input");
-      const ghiChu = inputGhiChu ? inputGhiChu.value.trim() : "";
-
-      guiDapAn(dapAn, ghiChu);
-    });
-  });
-</script>
 
     body {
       background-color: var(--bg-cream);
@@ -859,5 +813,68 @@
       burstPetals(8);
     })();
   </script>
+      <!-- Đặt trong phần nội dung lá thư / cuối trang -->
+<div id="reply-box" style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+  <input
+    id="crush-name"
+    type="text"
+    placeholder="Tên hoặc biệt danh của bạn (không bắt buộc)"
+    style="padding: 10px 12px; border-radius: 10px; border: 1px solid #ddd;"
+  />
+  <textarea
+    id="crush-note"
+    rows="2"
+    placeholder="Nhắn thêm vài chữ nếu muốn..."
+    style="padding: 10px 12px; border-radius: 10px; border: 1px solid #ddd;"
+  ></textarea>
+  <button id="btn-agree" type="button" style="padding: 12px 18px; border-radius: 12px; cursor: pointer;">
+    Đồng ý
+  </button>
+  <p id="reply-status" style="margin: 0; font-size: 14px;"></p>
+</div>
+
+<script>
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpbddja"; // Thay YOUR_FORM_ID bằng mã form của bạn
+  const btnAgree = document.getElementById("btn-agree");
+  const statusEl = document.getElementById("reply-status");
+
+  btnAgree.addEventListener("click", async () => {
+    const name = document.getElementById("crush-name").value.trim();
+    const note = document.getElementById("crush-note").value.trim();
+
+    const payload = {
+      choice: "DONG_Y",
+      name: name || "(không nhập)",
+      note: note || "(không nhắn thêm)",
+      page: window.location.href,
+      userAgent: navigator.userAgent,
+      time: new Date().toISOString()
+    };
+
+    btnAgree.disabled = true;
+    statusEl.textContent = "Đang gửi phản hồi...";
+
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) throw new Error("Gửi không thành công");
+
+      statusEl.textContent = "Đã gửi phản hồi thành công. Cảm ơn bạn!";
+    } catch (err) {
+      // Dự phòng: mở sẵn email soạn tay nếu request bị chặn
+      const subject = encodeURIComponent("Phản hồi: Đồng ý");
+      const body = encodeURIComponent(`Lựa chọn: Đồng ý\nTên: ${payload.name}\nLời nhắn: ${payload.note}`);
+      statusEl.innerHTML = `Không gửi tự động được. Bạn có thể <a href="mailto:EMAIL_CUA_BAN?subject=${subject}&body=${body}">gửi qua email</a>.`;
+      btnAgree.disabled = false;
+    }
+  });
+</script>
 </body>
 </html>
