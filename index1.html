@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Có Một Điều Nhỏ Anh Muốn Gửi Em ♡</title>
+
+  <!-- Google Fonts: Playfair Display, Dancing Script, Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            hand: ['"Dancing Script"', 'cursive'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF6F0',
+            creamDark: '#F2EAE0',
+            roseSoft: '#F4C2C2',
+            roseDeep: '#D85A7F',
+            sage: '#5E7C69',
+            ink: '#3A3132',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --rose-clip: #ec4899;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: #3a3132;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Nền chấm kem nhẹ nhàng */
+    .bg-paper-dots {
+      background-image:
+        radial-gradient(rgba(216, 90, 127, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(94, 124, 105, 0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Lá thư giấy kem có đường kẻ mờ */
+    .letter-paper {
+      background:
+        linear-gradient(to bottom, transparent 35px, rgba(216, 90, 127, 0.09) 36px, transparent 37px),
+        linear-gradient(180deg, #fffdf9 0%, #fcf7ef 100%);
+      background-size: 100% 38px, 100% 100%;
+      box-shadow:
+        0 20px 45px -15px rgba(58, 49, 50, 0.16),
+        0 2px 6px rgba(58, 49, 50, 0.06),
+        inset 0 0 0 1px rgba(216, 90, 127, 0.14);
+    }
+
+    /* Kẹp giấy hồng */
+    .paperclip {
+      filter: drop-shadow(0 4px 6px rgba(236, 72, 153, 0.25));
+      transform: rotate(22deg);
+    }
+
+    /* Hiệu ứng nhấp nhô nhẹ cho bó hoa */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(0.7deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    /* Cánh hoa rơi */
+    .petal {
+      position: fixed;
+      top: -30px;
+      pointer-events: none;
+      z-index: 30;
+      will-change: transform, opacity;
+      animation: petalFall var(--dur, 8s) linear forwards;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -20px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(var(--drift, 90px), 105vh, 0) rotate(var(--rot, 360deg));
+        opacity: 0;
+      }
+    }
+
+    /* Con trỏ nháy khi đang gõ thư */
+    .typing-cursor::after {
+      content: '|';
+      display: inline-block;
+      margin-left: 2px;
+      color: #d85a7f;
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Fade in reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pháo giấy & tim */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall var(--dur, 3.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    @keyframes confettiFall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--dx, 0px), 105vh, 0) rotate(var(--rot, 720deg)) scale(0.7);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper-dots selection:bg-roseSoft/50 selection:text-ink">
+
+  <!-- Container cánh hoa rơi -->
+  <div id="petal-layer" aria-hidden="true"></div>
+
+  <!-- Thanh điều khiển nổi gọn gàng (âm thanh + đổi xưng hô) -->
+  <header class="fixed top-3 right-3 sm:top-5 sm:right-5 z-40 flex items-center gap-2">
+    <button
+      id="pronoun-toggle"
+      type="button"
+      title="Đổi cách xưng hô"
+      class="px-3.5 py-2 rounded-full bg-white/85 backdrop-blur-md border border-roseDeep/20 text-xs sm:text-sm font-medium text-ink shadow-sm hover:bg-roseSoft/30 transition active:scale-95"
+    >
+      Xưng hô: <span id="pronoun-label" class="text-roseDeep font-semibold">Anh / Em</span>
+    </button>
+
+    <button
+      id="audio-toggle"
+      type="button"
+      aria-label="Bật hoặc tắt nhạc nền"
+      class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/85 backdrop-blur-md border border-roseDeep/20 text-xs sm:text-sm font-medium text-ink shadow-sm hover:bg-roseSoft/30 transition active:scale-95"
+    >
+      <span id="audio-icon">♪</span>
+      <span id="audio-label">Bật nhạc</span>
+    </button>
+  </header>
+
+  <!-- MÀN HÌNH MỞ ĐẦU (INTRO) -->
+  <section
+    id="intro-screen"
+    class="min-h-screen flex flex-col items-center justify-center px-5 py-16 text-center relative"
+  >
+    <div class="max-w-xl mx-auto space-y-7">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-roseDeep/15 text-roseDeep text-xs sm:text-sm font-medium shadow-sm">
+        <span>✦</span>
+        <span>Một bức thư nhỏ dành riêng cho người đặc biệt</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-tight">
+        Có một điều nhỏ <br />
+        <span class="italic text-roseDeep" data-pronoun="subject-lower">anh</span> muốn gửi
+        <span class="underline decoration-roseSoft decoration-4 underline-offset-8" data-pronoun="object-lower">em</span>...
+      </h1>
+
+      <p class="text-ink/75 text-base sm:text-lg leading-relaxed max-w-md mx-auto">
+        Không cầu kỳ, không ồn ào — chỉ là một bó hoa, vài dòng chữ thật lòng, và một câu hỏi đang chờ câu trả lời.
+      </p>
+
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button
+          id="open-card-btn"
+          type="button"
+          class="w-full sm:w-auto px-8 py-4 rounded-full bg-roseDeep text-white font-medium text-base shadow-lg shadow-roseDeep/30 hover:bg-[#c44a6e] hover:-translate-y-0.5 transition-all duration-300 active:scale-95"
+        >
+          Mở thiệp &amp; bắt đầu hành trình ♡
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-14 text-xs text-ink/45 flex flex-col items-center gap-1">
+      <span>Cuộn xuống hoặc bấm nút phía trên</span>
+      <span class="animate-bounce">↓</span>
+    </div>
+  </section>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-24 sm:space-y-32">
+
+    <!-- MỤC DẪN DẮT 1: MỘT CHÚT THỐNG KÊ NHỎ -->
+    <section id="stats-section" class="reveal pt-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-xs uppercase tracking-[0.2em] text-sage font-semibold mb-2">Mục 01</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Một chút thống kê nhỏ</h2>
+        <p class="mt-2 text-ink/70 text-sm sm:text-base">
+          Số liệu hoàn toàn phi khoa học nhưng độ chân thành thì vượt mốc 100%.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Card 1 -->
+        <div class="rounded-3xl bg-white/85 backdrop-blur-sm border border-roseDeep/15 p-6 sm:p-7 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300">
+          <div class="w-11 h-11 rounded-2xl bg-roseSoft/35 text-roseDeep flex items-center justify-center text-xl mb-4">
+            ✦
+          </div>
+          <p class="text-xs uppercase tracking-wider text-ink/55 font-medium">Xác suất tìm thấy nhau</p>
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">1 / 1.000.000</p>
+          <p class="mt-3 text-sm text-ink/70 leading-relaxed">
+            Giữa hàng triệu người lướt qua nhau mỗi ngày, việc nhận ra nhau đã là kỳ tích.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="rounded-3xl bg-white/85 backdrop-blur-sm border border-sage/20 p-6 sm:p-7 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300">
+          <div class="w-11 h-11 rounded-2xl bg-sage/15 text-sage flex items-center justify-center text-xl mb-4">
+            ♡
+          </div>
+          <p class="text-xs uppercase tracking-wider text-ink/55 font-medium">Độ nghiêm túc</p>
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-roseDeep mt-1">100%</p>
+          <p class="mt-3 text-sm text-ink/70 leading-relaxed">
+            Muốn trở thành một phần thật sự trong cuộc sống của <span data-pronoun="object-lower">em</span>, không nói cho vui.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="rounded-3xl bg-white/85 backdrop-blur-sm border border-amber-300/40 p-6 sm:p-7 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300">
+          <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+            ✿
+          </div>
+          <p class="text-xs uppercase tracking-wider text-ink/55 font-medium">Phí ship</p>
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">Không lý do</p>
+          <p class="mt-3 text-sm text-ink/70 leading-relaxed">
+            Nỗ lực để được ở bên cạnh <span data-pronoun="object-lower">em</span> chẳng cần điều kiện hay lý do nào cả.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC DẪN DẮT 2: BÓ HOA & LÁ THƯ -->
+    <section id="bouquet-letter-section" class="reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-xs uppercase tracking-[0.2em] text-roseDeep font-semibold mb-2">Mục 02</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Bó hoa &amp; Lá thư</h2>
+        <p class="mt-2 text-ink/70 text-sm sm:text-base">
+          Đặt cạnh nhau để <span data-pronoun="object-lower">em</span> đọc chậm rãi, từng câu một.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Cột trái: Bó hoa SVG tương tác -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full rounded-[2rem] bg-white/75 backdrop-blur-sm border border-roseDeep/15 p-5 sm:p-7 shadow-sm flex flex-col items-center">
+            <div class="w-full max-w-[340px] animate-float-slow">
+              <!-- SVG Bó hoa: Hoa ly trắng phớt hồng, hoa vàng, lá xanh -->
+              <svg id="bouquet-svg" viewBox="0 0 360 410" class="w-full h-auto drop-shadow-md" role="img" aria-label="Bó hoa ly trắng phớt hồng, hoa vàng và lá xanh">
+                <defs>
+                  <radialGradient id="lilyGrad1" cx="50%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="65%" stop-color="#fdf6f8" />
+                    <stop id="lily-tint-stop" offset="100%" stop-color="#f3b8cb" />
+                  </radialGradient>
+                  <radialGradient id="yellowFlowerGrad" cx="45%" cy="40%" r="65%">
+                    <stop offset="0%" stop-color="#fff3a8" />
+                    <stop id="yellow-tint-stop" offset="100%" stop-color="#f5be2c" />
+                  </radialGradient>
+                  <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8ab096" />
+                    <stop id="leaf-tint-stop" offset="100%" stop-color="#4e6e58" />
+                  </linearGradient>
+                  <linearGradient id="wrapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fff9f2" />
+                    <stop offset="100%" stop-color="#eadbc8" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Lá xanh nền -->
+                <g fill="url(#leafGrad)" opacity="0.92">
+                  <path d="M180 265 C110 215, 55 170, 50 105 C95 125, 145 175, 185 245 Z" />
+                  <path d="M180 265 C250 215, 305 170, 310 105 C265 125, 215 175, 175 245 Z" />
+                  <path d="M180 250 C140 165, 110 100, 122 48 C155 88, 175 155, 188 238 Z" />
+                  <path d="M180 250 C220 165, 250 100, 238 48 C205 88, 185 155, 172 238 Z" />
+                </g>
+
+                <!-- Hoa cúc/mẫu đơn vàng -->
+                <g transform="translate(180, 155)">
+                  <circle cx="0" cy="0" r="44" fill="url(#yellowFlowerGrad)" opacity="0.35" />
+                  <g id="yellow-petals">
+                    <ellipse cx="0" cy="-26" rx="14" ry="22" fill="url(#yellowFlowerGrad)" />
+                    <ellipse cx="24" cy="-9" rx="14" ry="22" transform="rotate(72 24 -9)" fill="url(#yellowFlowerGrad)" />
+                    <ellipse cx="15" cy="21" rx="14" ry="22" transform="rotate(144 15 21)" fill="url(#yellowFlowerGrad)" />
+                    <ellipse cx="-15" cy="21" rx="14" ry="22" transform="rotate(216 -15 21)" fill="url(#yellowFlowerGrad)" />
+                    <ellipse cx="-24" cy="-9" rx="14" ry="22" transform="rotate(288 -24 -9)" fill="url(#yellowFlowerGrad)" />
+                  </g>
+                  <circle cx="0" cy="0" r="14" fill="#d98a1c" />
+                </g>
+
+                <!-- Hoa ly trái -->
+                <g transform="translate(105, 150) rotate(-26)">
+                  <path d="M0 0 C-28 -45, -48 -88, 0 -106 C48 -88, 28 -45, 0 0 Z" fill="url(#lilyGrad1)" stroke="#e7b6c5" stroke-width="1.2" />
+                  <path d="M0 0 C-68 -24, -102 -8, -88 32 C-52 38, -22 18, 0 0 Z" fill="url(#lilyGrad1)" stroke="#e7b6c5" stroke-width="1.2" />
+                  <path d="M0 0 C68 -24, 102 -8, 88 32 C52 38, 22 18, 0 0 Z" fill="url(#lilyGrad1)" stroke="#e7b6c5" stroke-width="1.2" />
+                  <path d="M0 0 C-42 44, -36 86, 0 92 C36 86, 42 44, 0 0 Z" fill="#fdf8fa" stroke="#e7b6c5" stroke-width="1.2" />
+                  <circle cx="0" cy="0" r="7" fill="#d85a7f" opacity="0.6" />
+                </g>
+
+                <!-- Hoa ly phải -->
+                <g transform="translate(255, 150) rotate(26)">
+                  <path d="M0 0 C-28 -45, -48 -88, 0 -106 C48 -88, 28 -45, 0 0 Z" fill="url(#lilyGrad1)" stroke="#e7b6c5" stroke-width="1.2" />
+                  <path d="M0 0 C-68 -24, -102 -8, -88 32 C-52 38, -22 18, 0 0 Z" fill="url(#lilyGrad1)" stroke="#e7b6c5" stroke-width="1.2" />
+                  <path d="M0 0 C68 -24, 102 -8, 88 32 C52 38, 22 18, 0 0 Z" fill="url(#lilyGrad1)" stroke="#e7b6c5" stroke-width="1.2" />
+                  <path d="M0 0 C-42 44, -36 86, 0 92 C36 86, 42 44, 0 0 Z" fill="#fdf8fa" stroke="#e7b6c5" stroke-width="1.2" />
+                  <circle cx="0" cy="0" r="7" fill="#d85a7f" opacity="0.6" />
+                </g>
+
+                <!-- Hoa ly trung tâm trên -->
+                <g transform="translate(180, 96)">
+                  <path d="M0 0 C-24 -42, -38 -82, 0 -96 C38 -82, 24 -42, 0 0 Z" fill="url(#lilyGrad1)" stroke="#e7b6c5" stroke-width="1.2" />
+                  <path d="M0 0 C-62 -20, -90 -4, -76 28 C-44 32, -18 14, 0 0 Z" fill="url(#lilyGrad1)" stroke="#e7b6c5" stroke-width="1.2" />
+                  <path d="M0 0 C62 -20, 90 -4, 76 28 C44 32, 18 14, 0 0 Z" fill="url(#lilyGrad1)" stroke="#e7b6c5" stroke-width="1.2" />
+                  <circle cx="0" cy="0" r="6" fill="#d85a7f" opacity="0.65" />
+                </g>
+
+                <!-- Giấy gói bó hoa -->
+                <path d="M62 225 L298 225 L234 388 L126 388 Z" fill="url(#wrapGrad)" stroke="#d8c3ab" stroke-width="1.5" />
+                <path d="M98 225 L180 356 L262 225 Z" fill="#fffdf9" opacity="0.7" />
+                <!-- Ruy băng hồng -->
+                <path d="M126 286 Q180 310 234 286 L240 306 Q180 330 120 306 Z" fill="#e879a0" />
+                <circle cx="180" cy="312" r="10" fill="#d85a7f" />
+                <path d="M180 316 L156 358 L172 354 L180 326 Z" fill="#d85a7f" />
+                <path d="M180 316 L204 358 L188 354 L180 326 Z" fill="#d85a7f" />
+              </svg>
+            </div>
+
+            <!-- Nút điều khiển bó hoa -->
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5 w-full">
+              <button
+                id="palette-btn"
+                type="button"
+                class="px-4 py-2 rounded-full bg-creamDark hover:bg-roseSoft/45 text-ink text-xs sm:text-sm font-medium transition active:scale-95"
+              >
+                ✿ Đổi sắc hoa
+              </button>
+              <button
+                id="petal-burst-btn"
+                type="button"
+                class="px-4 py-2 rounded-full bg-roseSoft/40 hover:bg-roseSoft/65 text-roseDeep text-xs sm:text-sm font-medium transition active:scale-95"
+              >
+                ✦ Thêm cánh hoa rơi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Lá thư giấy kem có kẹp giấy hồng -->
+        <div class="lg:col-span-7 relative">
+          <!-- Kẹp giấy hồng -->
+          <svg
+            class="paperclip w-12 h-16 absolute -top-5 right-6 sm:right-10 z-20"
+            viewBox="0 0 48 72"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M14 54V18C14 10.268 20.268 4 28 4C35.732 4 42 10.268 42 18V50C42 59.941 33.941 68 24 68C14.059 68 6 59.941 6 50V22C6 16.477 10.477 12 16 12C21.523 12 26 16.477 26 22V48"
+              stroke="#ec4899"
+              stroke-width="4.5"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <article class="letter-paper rounded-2xl p-6 sm:p-10 relative">
+            <div class="flex items-center justify-between border-b border-roseDeep/15 pb-3 mb-5">
+              <span class="text-xs uppercase tracking-[0.18em] text-roseDeep/80 font-medium">
+                Gửi <span data-pronoun="object-title">Em</span>
+              </span>
+              <span class="text-xs text-ink/45">♡</span>
+            </div>
+
+            <!-- Vùng chữ viết tay -->
+            <div
+              id="letter-text"
+              class="font-hand text-2xl sm:text-[31px] leading-[1.68] text-ink min-h-[290px] whitespace-pre-line"
+            ></div>
+
+            <!-- Các nút điều khiển thư -->
+            <div class="mt-7 pt-4 border-t border-roseDeep/12 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  id="instant-read-btn"
+                  type="button"
+                  class="px-3.5 py-2 rounded-xl bg-white/90 border border-roseDeep/20 text-xs sm:text-sm font-medium text-ink hover:bg-roseSoft/25 transition active:scale-95"
+                >
+                  Đọc ngay
+                </button>
+                <button
+                  id="replay-letter-btn"
+                  type="button"
+                  class="px-3.5 py-2 rounded-xl bg-white/90 border border-roseDeep/20 text-xs sm:text-sm font-medium text-ink hover:bg-roseSoft/25 transition active:scale-95"
+                >
+                  ↺ Phát lại
+                </button>
+                <button
+                  id="copy-letter-btn"
+                  type="button"
+                  class="px-3.5 py-2 rounded-xl bg-roseSoft/35 border border-roseDeep/20 text-xs sm:text-sm font-medium text-roseDeep hover:bg-roseSoft/55 transition active:scale-95"
+                >
+                  Sao chép lời nhắn
+                </button>
+              </div>
+              <span id="copy-status" class="text-xs text-sage font-medium h-4"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC DẪN DẮT 3: CÂU HỎI CUỐI CÙNG -->
+    <section id="final-question-section" class="reveal">
+      <div class="rounded-[2.25rem] bg-white/85 backdrop-blur-md border border-roseDeep/20 px-6 py-12 sm:px-12 sm:py-16 text-center shadow-lg shadow-roseDeep/5 relative overflow-hidden">
+        <p class="text-xs uppercase tracking-[0.2em] text-roseDeep font-semibold mb-3">Mục 03</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink">
+          <span data-pronoun="object-title">Em</span> có cho <span data-pronoun="subject-lower">anh</span> cơ hội không?
+        </h2>
+        <p class="mt-3 text-ink/70 text-sm sm:text-base max-w-lg mx-auto">
+          Dù câu trả lời thế nào, cảm ơn <span data-pronoun="object-lower">em</span> đã đọc đến tận dòng cuối cùng.
+        </p>
+
+        <div id="question-actions" class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4 min-h-[110px] relative">
+          <button
+            id="yes-btn"
+            type="button"
+            class="px-9 py-4 rounded-full bg-roseDeep text-white font-semibold text-base sm:text-lg shadow-lg shadow-roseDeep/30 hover:bg-[#c3476b] hover:scale-105 transition-all duration-300 active:scale-95 z-10"
+          >
+            Đồng ý luôn ♡
+          </button>
+
+          <button
+            id="maybe-btn"
+            type="button"
+            class="px-7 py-3.5 rounded-full bg-creamDark border border-ink/15 text-ink/80 font-medium text-sm sm:text-base hover:bg-roseSoft/30 transition-all duration-300"
+          >
+            Để <span data-pronoun="object-lower">em</span> suy nghĩ thêm
+          </button>
+        </div>
+
+        <p id="maybe-hint" class="mt-2 text-xs sm:text-sm text-roseDeep/85 italic min-h-[20px]"></p>
+
+        <!-- Hộp lời chúc khi đồng ý -->
+        <div id="accepted-box" class="hidden mt-6 max-w-xl mx-auto rounded-3xl bg-roseSoft/25 border border-roseDeep/30 p-6 sm:p-8 space-y-3">
+          <p class="font-hand text-3xl sm:text-4xl text-roseDeep font-bold">
+            Hạnh phúc quá! Cảm ơn <span data-pronoun="object-lower">em</span> ♡
+          </p>
+          <p class="text-ink/80 text-sm sm:text-base leading-relaxed">
+            <span data-pronoun="subject-title">Anh</span> sẽ giữ trọn lời hứa này. Hôm nay, ngày mai, và nhiều ngày sau nữa — cùng nhau đi tiếp nhé!
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center pb-10 text-xs text-ink/45">
+    Làm bằng tất cả sự chân thành ♡
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- 1. Cấu hình xưng hô & nội dung thư từ ảnh ---
+      const PRONOUN_SETS = [
+        {
+          id: 'anh-em',
+          label: 'Anh / Em',
+          subjectLower: 'anh',
+          subjectTitle: 'Anh',
+          objectLower: 'em',
+          objectTitle: 'Em',
+        },
+        {
+          id: 'to-cau',
+          label: 'Tớ / Cậu',
+          subjectLower: 'tớ',
+          subjectTitle: 'Tớ',
+          objectLower: 'cậu',
+          objectTitle: 'Cậu',
+        },
+      ];
+
+      let currentPronounIdx = 0;
+
+      function buildLetterLines(set) {
+        return [
+          `Hay ${set.objectLower} cho ${set.subjectLower} cơ hội nhé...`,
+          `${set.subjectTitle} nghiêm túc muốn trở thành một phần trong cuộc sống của ${set.objectLower}.`,
+          `${set.subjectTitle} sẽ nỗ lực để được bên cạnh ${set.objectLower}! Không lý do.`,
+          `Chúng ta đã làm xong phần khó nhất đó chính là tìm thấy nhau trong hàng triệu người.`,
+          `Bây giờ thì hãy làm điều dễ nhất là đừng bao giờ mất nhau`,
+          `${set.subjectTitle} yêu ${set.objectLower}. ♡`,
+        ];
+      }
+
+      function applyPronouns() {
+        const set = PRONOUN_SETS[currentPronounIdx];
+        document.getElementById('pronoun-label').textContent = set.label;
+
+        document.querySelectorAll('[data-pronoun]').forEach((el) => {
+          const kind = el.getAttribute('data-pronoun');
+          if (kind === 'subject-lower') el.textContent = set.subjectLower;
+          if (kind === 'subject-title') el.textContent = set.subjectTitle;
+          if (kind === 'object-lower') el.textContent = set.objectLower;
+          if (kind === 'object-title') el.textContent = set.objectTitle;
+        });
+      }
+
+      // --- 2. Hiệu ứng gõ chữ từng dòng trên lá thư ---
+      const letterEl = document.getElementById('letter-text');
+      let typingTimer = null;
+      let isTypingDone = false;
+
+      function clearTyping() {
+        if (typingTimer) {
+          clearTimeout(typingTimer);
+          typingTimer = null;
+        }
+      }
+
+      function renderInstantLetter() {
+        clearTyping();
+        const lines = buildLetterLines(PRONOUN_SETS[currentPronounIdx]);
+        letterEl.classList.remove('typing-cursor');
+        letterEl.textContent = lines.join('\n');
+        isTypingDone = true;
+      }
+
+      function startTypingLetter() {
+        clearTyping();
+        isTypingDone = false;
+        const lines = buildLetterLines(PRONOUN_SETS[currentPronounIdx]);
+        const fullText = lines.join('\n');
+        letterEl.textContent = '';
+        letterEl.classList.add('typing-cursor');
+
+        let idx = 0;
+        const step = () => {
+          if (idx < fullText.length) {
+            const ch = fullText[idx];
+            letterEl.textContent += ch;
+            idx += 1;
+            const delay = ch === '\n' ? 420 : ch === '.' || ch === '!' || ch === '?' ? 140 : 36;
+            typingTimer = setTimeout(step, delay);
+          } else {
+            letterEl.classList.remove('typing-cursor');
+            isTypingDone = true;
+          }
+        };
+        step();
+      }
+
+      // --- 3. Cánh hoa rơi ---
+      const petalLayer = document.getElementById('petal-layer');
+      const PETAL_COLORS = ['#f7c6d4', '#fff0f5', '#fde08d', '#d85a7f', '#cfe3d5'];
+
+      function spawnPetal() {
+        if (!petalLayer) return;
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        const size = 10 + Math.random() * 10;
+        const color = PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)];
+        const left = Math.random() * 100;
+        const drift = (Math.random() - 0.5) * 220;
+        const rot = (Math.random() > 0.5 ? 1 : -1) * (260 + Math.random() * 360);
+        const dur = 6.5 + Math.random() * 5.5;
+
+        petal.style.left = `${left}vw`;
+        petal.style.setProperty('--drift', `${drift}px`);
+        petal.style.setProperty('--rot', `${rot}deg`);
+        petal.style.setProperty('--dur', `${dur}s`);
+        petal.innerHTML = `
+          <svg width="${size}" height="${size * 1.25}" viewBox="0 0 20 25">
+            <path d="M10 0 C18 6, 20 16, 10 25 C0 16, 2 6, 10 0 Z" fill="${color}" opacity="0.92" />
+          </svg>
+        `;
+
+        petalLayer.appendChild(petal);
+        setTimeout(() => petal.remove(), dur * 1000 + 200);
+      }
+
+      function burstPetals(count = 14) {
+        for (let i = 0; i < count; i += 1) {
+          setTimeout(spawnPetal, i * 95);
+        }
+      }
+
+      setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          spawnPetal();
+        }
+      }, 1500);
+
+      // --- 4. Đổi sắc hoa SVG ---
+      const PALETTES = [
+        { lily: '#f3b8cb', yellow: '#f5be2c', leaf: '#4e6e58' },
+        { lily: '#e7c6ff', yellow: '#fbbf24', leaf: '#4d7c6f' },
+        { lily: '#fbcfe8', yellow: '#fb923c', leaf: '#5c7a56' },
+      ];
+      let paletteIdx = 0;
+
+      document.getElementById('palette-btn').addEventListener('click', () => {
+        paletteIdx = (paletteIdx + 1) % PALETTES.length;
+        const p = PALETTES[paletteIdx];
+        document.getElementById('lily-tint-stop').setAttribute('stop-color', p.lily);
+        document.getElementById('yellow-tint-stop').setAttribute('stop-color', p.yellow);
+        document.getElementById('leaf-tint-stop').setAttribute('stop-color', p.leaf);
+        burstPetals(6);
+      });
+
+      document.getElementById('petal-burst-btn').addEventListener('click', () => burstPetals(16));
+
+      // --- 5. Nhạc nền nhẹ nhàng bằng Web Audio API ---
+      let audioCtx = null;
+      let musicInterval = null;
+      let isPlayingMusic = false;
+
+      // Hợp âm piano dịu nhẹ (Cmaj7 -> Am7 -> Fmaj7 -> G6)
+      const CHORDS = [
+        [261.63, 329.63, 392.0, 493.88],
+        [220.0, 261.63, 329.63, 392.0],
+        [174.61, 220.0, 261.63, 349.23],
+        [196.0, 246.94, 293.66, 392.0],
+      ];
+      let chordStep = 0;
+
+      function playSoftNote(freq, duration = 2.6) {
+        if (!audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.032, now + 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        } catch (err) {
+          // Bỏ qua lỗi âm thanh nếu trình duyệt chặn
+        }
+      }
+
+      function toggleMusic() {
+        const label = document.getElementById('audio-label');
+        const icon = document.getElementById('audio-icon');
+
+        if (!isPlayingMusic) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          isPlayingMusic = true;
+          label.textContent = 'Tắt nhạc';
+          icon.textContent = '♫';
+
+          const playChord = () => {
+            const chord = CHORDS[chordStep % CHORDS.length];
+            chord.forEach((freq, i) => {
+              setTimeout(() => playSoftNote(freq, 2.8), i * 190);
+            });
+            chordStep += 1;
+          };
+
+          playChord();
+          musicInterval = setInterval(playChord, 2600);
+        } else {
+          isPlayingMusic = false;
+          label.textContent = 'Bật nhạc';
+          icon.textContent = '♪';
+          if (musicInterval) {
+            clearInterval(musicInterval);
+            musicInterval = null;
+          }
+        }
+      }
+
+      document.getElementById('audio-toggle').addEventListener('click', toggleMusic);
+
+      // --- 6. Nút mở thiệp, đổi xưng hô, đọc ngay, phát lại, sao chép ---
+      document.getElementById('open-card-btn').addEventListener('click', () => {
+        if (!isPlayingMusic) toggleMusic();
+        burstPetals(12);
+        document.getElementById('stats-section').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          if (!letterEl.textContent.trim()) startTypingLetter();
+        }, 500);
+      });
+
+      document.getElementById('pronoun-toggle').addEventListener('click', () => {
+        currentPronounIdx = (currentPronounIdx + 1) % PRONOUN_SETS.length;
+        applyPronouns();
+        if (isTypingDone) {
+          renderInstantLetter();
+        } else {
+          startTypingLetter();
+        }
+      });
+
+      document.getElementById('instant-read-btn').addEventListener('click', renderInstantLetter);
+      document.getElementById('replay-letter-btn').addEventListener('click', startTypingLetter);
+
+      document.getElementById('copy-letter-btn').addEventListener('click', () => {
+        const text = buildLetterLines(PRONOUN_SETS[currentPronounIdx]).join('\n');
+        const statusEl = document.getElementById('copy-status');
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'absolute';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+          statusEl.textContent = 'Đã sao chép ♡';
+        } catch (err) {
+          statusEl.textContent = 'Không thể sao chép';
+        }
+        setTimeout(() => {
+          statusEl.textContent = '';
+        }, 2200);
+      });
+
+      // --- 7. Mục 3: Câu hỏi cuối cùng (né nhẹ nhàng + pháo giấy/tim) ---
+      const maybeBtn = document.getElementById('maybe-btn');
+      const maybeHint = document.getElementById('maybe-hint');
+      const yesBtn = document.getElementById('yes-btn');
+      const acceptedBox = document.getElementById('accepted-box');
+
+      const TEASE_MESSAGES = [
+        'Hihi, nút này hơi ngại một chút, thử bấm nút hồng bên cạnh xem nhé ♡',
+        'Cơ hội có hạn, nhưng sự kiên nhẫn thì vô hạn.',
+        'Đừng suy nghĩ lâu quá nha, bó hoa sắp nở hết rồi!',
+      ];
+      let evadeCount = 0;
+
+      function evadeMaybeButton() {
+        evadeCount += 1;
+        const maxX = window.innerWidth < 640 ? 70 : 140;
+        const maxY = window.innerWidth < 640 ? 24 : 36;
+        const dx = (Math.random() - 0.5) * 2 * maxX;
+        const dy = (Math.random() - 0.5) * 2 * maxY;
+        maybeBtn.style.transform = `translate(${dx.toFixed(0)}px, ${dy.toFixed(0)}px)`;
+        maybeHint.textContent = TEASE_MESSAGES[(evadeCount - 1) % TEASE_MESSAGES.length];
+      }
+
+      maybeBtn.addEventListener('mouseenter', evadeMaybeButton);
+      maybeBtn.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        evadeMaybeButton();
+      }, { passive: false });
+      maybeBtn.addEventListener('click', evadeMaybeButton);
+
+      function launchConfettiAndHearts() {
+        const shapes = ['♡', '✦', '✿', '■', '●'];
+        const colors = ['#d85a7f', '#f472b6', '#fbbf24', '#5e7c69', '#fb7185'];
+
+        for (let i = 0; i < 65; i += 1) {
+          const el = document.createElement('div');
+          el.className = 'confetti-piece';
+          const shape = shapes[i % shapes.length];
+          const color = colors[i % colors.length];
+          const left = Math.random() * 100;
+          const dx = (Math.random() - 0.5) * 260;
+          const rot = (Math.random() - 0.5) * 900;
+          const dur = 2.4 + Math.random() * 2.2;
+
+          el.style.left = `${left}vw`;
+          el.style.setProperty('--dx', `${dx}px`);
+          el.style.setProperty('--rot', `${rot}deg`);
+          el.style.setProperty('--dur', `${dur}s`);
+          el.style.color = color;
+          el.style.fontSize = `${14 + Math.random() * 14}px`;
+          el.textContent = shape;
+
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), dur * 1000 + 200);
+        }
+      }
+
+      yesBtn.addEventListener('click', () => {
+        acceptedBox.classList.remove('hidden');
+        maybeBtn.classList.add('hidden');
+        maybeHint.textContent = '';
+        yesBtn.textContent = 'Đã đồng ý ♡';
+        launchConfettiAndHearts();
+        burstPetals(20);
+      });
+
+      // --- 8. Reveal khi cuộn tới ---
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              if (entry.target.id === 'bouquet-letter-section' && !letterEl.textContent.trim()) {
+                startTypingLetter();
+              }
+            }
+          });
+        },
+        { threshold: 0.16 }
+      );
+
+      document.querySelectorAll('.reveal').forEach((sec) => observer.observe(sec));
+
+      // Khởi tạo ban đầu
+      applyPronouns();
+      burstPetals(8);
+    })();
+  </script>
+</body>
+</html>
