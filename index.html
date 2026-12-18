@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Có Một Điều Nhỏ Anh Muốn Gửi Em ♡</title>
+  <title>Có Một Điều Nhỏ Muốn Gửi ♡</title>
 
   <!-- Google Fonts: Playfair Display, Dancing Script, Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -162,7 +162,7 @@
   <!-- Container cánh hoa rơi -->
   <div id="petal-layer" aria-hidden="true"></div>
 
-  <!-- Thanh điều khiển nổi gọn gàng (âm thanh + đổi xưng hô) -->
+  <!-- Thanh điều khiển nổi gọn gàng (đổi xưng hô + nhạc nền) -->
   <header class="fixed top-3 right-3 sm:top-5 sm:right-5 z-40 flex items-center gap-2">
     <button
       id="pronoun-toggle"
@@ -171,8 +171,7 @@
       class="px-3.5 py-2 rounded-full bg-white/85 backdrop-blur-md border border-roseDeep/20 text-xs sm:text-sm font-medium text-ink shadow-sm hover:bg-roseSoft/30 transition active:scale-95"
     >
       Xưng hô: <span id="pronoun-label" class="text-roseDeep font-semibold">Anh / Em</span>
-  <!-- Thanh điều khiển nổi gọn gàng (chỉ còn nhạc nền) -->
-  <header class="fixed top-3 right-3 sm:top-5 sm:right-5 z-40 flex items-center gap-2">
+    </button>
     <button
       id="audio-toggle"
       type="button"
@@ -197,8 +196,8 @@
 
       <h1 class="font-serif text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-tight">
         Có một điều nhỏ <br />
-        <span class="italic text-roseDeep">anh</span> muốn gửi
-        <span class="underline decoration-roseSoft decoration-4 underline-offset-8">em</span>...
+        <span id="intro-me" class="italic text-roseDeep">anh</span> muốn gửi
+        <span id="intro-you" class="underline decoration-roseSoft decoration-4 underline-offset-8">em</span>...
       </h1>
 
       <p class="text-ink/75 text-base sm:text-lg leading-relaxed max-w-md mx-auto">
@@ -256,7 +255,7 @@
           <p class="text-xs uppercase tracking-wider text-ink/55 font-medium">Độ nghiêm túc</p>
           <p class="font-serif text-3xl sm:text-4xl font-bold text-roseDeep mt-1">100%</p>
           <p class="mt-3 text-sm text-ink/70 leading-relaxed">
-            Muốn trở thành một phần thật sự trong cuộc sống của em, không nói cho vui.
+            Muốn trở thành một phần thật sự trong cuộc sống của <span class="pron-you">em</span>, không nói cho vui.
           </p>
         </div>
 
@@ -268,7 +267,7 @@
           <p class="text-xs uppercase tracking-wider text-ink/55 font-medium">Phí ship</p>
           <p class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">Không lý do</p>
           <p class="mt-3 text-sm text-ink/70 leading-relaxed">
-            Nỗ lực để được ở bên cạnh em chẳng cần điều kiện hay lý do nào cả.
+            Nỗ lực để được ở bên cạnh <span class="pron-you">em</span> chẳng cần điều kiện hay lý do nào cả.
           </p>
         </div>
       </div>
@@ -280,7 +279,7 @@
         <p class="text-xs uppercase tracking-[0.2em] text-roseDeep font-semibold mb-2">Mục 02</p>
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Bó hoa &amp; Lá thư</h2>
         <p class="mt-2 text-ink/70 text-sm sm:text-base">
-          Đặt cạnh nhau để em đọc chậm rãi, từng câu một.
+          Đặt cạnh nhau để <span class="pron-you">em</span> đọc chậm rãi, từng câu một.
         </p>
       </div>
 
@@ -409,7 +408,7 @@
           <article class="letter-paper rounded-2xl p-6 sm:p-10 relative">
             <div class="flex items-center justify-between border-b border-roseDeep/15 pb-3 mb-5">
               <span class="text-xs uppercase tracking-[0.18em] text-roseDeep/80 font-medium">
-                Gửi Em
+                Gửi <span class="pron-you-cap">Em</span>
               </span>
               <span class="text-xs text-ink/45">♡</span>
             </div>
@@ -452,24 +451,52 @@
       </div>
     </section>
 
-    <!-- MỤC DẪN DẮT 3: CÂU HỎI CUỐI CÙNG -->
+    <!-- MỤC DẪN DẮT 3: CÂU HỎI CUỐI CÙNG + NHẬN PHẢN HỒI -->
     <section id="final-question-section" class="reveal">
       <div class="rounded-[2.25rem] bg-white/85 backdrop-blur-md border border-roseDeep/20 px-6 py-12 sm:px-12 sm:py-16 text-center shadow-lg shadow-roseDeep/5 relative overflow-hidden">
         <p class="text-xs uppercase tracking-[0.2em] text-roseDeep font-semibold mb-3">Mục 03</p>
         <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink">
-          Em có cho anh cơ hội không?
+          <span class="pron-you-cap">Em</span> có cho <span class="pron-me">anh</span> cơ hội không?
         </h2>
         <p class="mt-3 text-ink/70 text-sm sm:text-base max-w-lg mx-auto">
-          Dù câu trả lời thế nào, cảm ơn em đã đọc đến tận dòng cuối cùng.
+          Dù câu trả lời thế nào, cảm ơn <span class="pron-you">em</span> đã đọc đến tận dòng cuối cùng.
         </p>
 
-        <div id="question-actions" class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4 min-h-[110px] relative">
+        <!-- Ô nhập tên & lời nhắn tùy chọn trước khi bấm Đồng ý -->
+        <div class="mt-7 max-w-md mx-auto text-left space-y-3">
+          <div>
+            <label for="reply-name" class="block text-xs font-medium text-ink/70 mb-1">
+              Tên hoặc biệt danh của <span class="pron-you">em</span> (tùy chọn)
+            </label>
+            <input
+              id="reply-name"
+              type="text"
+              maxlength="80"
+              placeholder="Ví dụ: Linh, Bé mèo..."
+              class="w-full px-4 py-2.5 rounded-2xl bg-cream/70 border border-roseDeep/20 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-roseDeep/30"
+            />
+          </div>
+          <div>
+            <label for="reply-message" class="block text-xs font-medium text-ink/70 mb-1">
+              Lời nhắn gửi lại (tùy chọn)
+            </label>
+            <textarea
+              id="reply-message"
+              rows="2"
+              maxlength="400"
+              placeholder="Viết vài dòng nếu muốn..."
+              class="w-full px-4 py-2.5 rounded-2xl bg-cream/70 border border-roseDeep/20 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-roseDeep/30 resize-none"
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="question-actions" class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-4 min-h-[110px] relative">
           <button
             id="yes-btn"
             type="button"
-            class="px-9 py-4 rounded-full bg-roseDeep text-white font-semibold text-base sm:text-lg shadow-lg shadow-roseDeep/30 hover:bg-[#c3476b] hover:scale-105 transition-all duration-300 active:scale-95 z-10"
+            class="px-9 py-4 rounded-full bg-roseDeep text-white font-semibold text-base sm:text-lg shadow-lg shadow-roseDeep/30 hover:bg-[#c3476b] hover:scale-105 transition-all duration-300 active:scale-95 z-10 disabled:opacity-60 disabled:pointer-events-none"
           >
-            Đồng ý luôn ♡
+            Đồng ý ♡
           </button>
 
           <button
@@ -477,19 +504,40 @@
             type="button"
             class="px-7 py-3.5 rounded-full bg-creamDark border border-ink/15 text-ink/80 font-medium text-sm sm:text-base hover:bg-roseSoft/30 transition-all duration-300"
           >
-            Để em suy nghĩ thêm
+            Để <span class="pron-you">em</span> suy nghĩ thêm
           </button>
         </div>
 
         <p id="maybe-hint" class="mt-2 text-xs sm:text-sm text-roseDeep/85 italic min-h-[20px]"></p>
 
+        <!-- Trạng thái gửi thông báo + Fallback -->
+        <div id="delivery-status" class="hidden mt-4 max-w-xl mx-auto rounded-2xl border px-4 py-3 text-sm text-left space-y-2">
+          <p id="delivery-status-text" class="font-medium"></p>
+          <div id="delivery-fallback-actions" class="hidden flex flex-wrap items-center gap-2 pt-1">
+            <button
+              id="copy-reply-btn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-xl bg-white border border-roseDeep/25 text-xs font-medium text-roseDeep hover:bg-roseSoft/25 transition"
+            >
+              Sao chép nội dung phản hồi
+            </button>
+            <a
+              id="mailto-reply-link"
+              href="#"
+              class="px-3.5 py-1.5 rounded-xl bg-roseDeep text-white text-xs font-medium hover:bg-[#c3476b] transition"
+            >
+              Mở ứng dụng email (mailto)
+            </a>
+          </div>
+        </div>
+
         <!-- Hộp lời chúc khi đồng ý -->
         <div id="accepted-box" class="hidden mt-6 max-w-xl mx-auto rounded-3xl bg-roseSoft/25 border border-roseDeep/30 p-6 sm:p-8 space-y-3">
           <p class="font-hand text-3xl sm:text-4xl text-roseDeep font-bold">
-            Hạnh phúc quá! Cảm ơn em ♡
+            Hạnh phúc quá! Cảm ơn <span class="pron-you">em</span> ♡
           </p>
           <p class="text-ink/80 text-sm sm:text-base leading-relaxed">
-            Anh sẽ giữ trọn lời hứa này. Hôm nay, ngày mai, và nhiều ngày sau nữa — cùng nhau đi tiếp nhé!
+            <span class="pron-me-cap">Anh</span> sẽ giữ trọn lời hứa này. Hôm nay, ngày mai, và nhiều ngày sau nữa — cùng nhau đi tiếp nhé!
           </p>
         </div>
       </div>
@@ -505,19 +553,66 @@
     (function () {
       'use strict';
 
-      // --- 1. Nội dung thư cố định (Anh / Em) theo đúng ảnh ---
-      const LETTER_LINES = [
-        'Hay em cho anh cơ hội nhé...',
-        'Anh nghiêm túc muốn trở thành một phần trong cuộc sống của em.',
-        'Anh sẽ nỗ lực để được bên cạnh em!',
-        'Không lý do.',
-        'Chúng ta đã làm xong phần khó nhất đó chính là tìm thấy nhau trong hàng triệu người.',
-        'Bây giờ thì hãy làm điều dễ nhất là đừng bao giờ mất nhau.',
-        'Anh yêu em. ♡',
-      ];
+      // =====================================================================
+      // CẤU HÌNH NHẬN THÔNG BÁO KHI BẤM "ĐỒNG Ý" (CHỈNH TẠI ĐÂY)
+      // - Hỗ trợ 1 trong 3 cách:
+      //   1. Formspree: đặt endpoint = 'https://formspree.io/f/<YOUR_FORM_ID>'
+      //   2. Web3Forms:  đặt endpoint = 'https://api.web3forms.com/submit' và web3formsAccessKey = '<KEY>'
+      //   3. Webhook (Make/Zapier/Discord/n8n...): đặt endpoint = 'https://...'
+      // - Nếu để trống endpoint: hệ thống sẽ báo cần cấu hình và bật fallback copy / mailto.
+      // =====================================================================
+      const NOTIFICATION_CONFIG = {
+        provider: 'formspree', // 'formspree' | 'web3forms' | 'webhook'
+        endpoint: 'https://formspree.io/f/mqpbddja',          // VD: 'https://formspree.io/f/xyzabcde'
+        web3formsAccessKey: '', // Chỉ dùng khi provider === 'web3forms'
+        fallbackEmail: '',     // VD: 'ban@example.com' (dùng cho nút mailto)
+        timeoutMs: 9000,
+      };
+
+      // --- 1. Xưng hô & Nội dung thư theo đúng ảnh gốc ---
+      const PRONOUN_SETS = {
+        ae: {
+          label: 'Anh / Em',
+          me: 'anh',
+          meCap: 'Anh',
+          you: 'em',
+          youCap: 'Em',
+          lines: [
+            'Hãy em cho anh cơ hội nhé...',
+            'Anh nghiêm túc muốn trở thành một phần trong cuộc sống của em.',
+            'Anh sẽ nỗ lực để được bên cạnh em!',
+            'Không lý do.',
+            'Chúng ta đã làm xong phần khó nhất đó chính là tìm thấy nhau trong hàng triệu người.',
+            'Bây giờ thì hãy làm điều dễ nhất là đừng bao giờ mất nhau.',
+            'Anh yêu em. ♡',
+          ],
+        },
+        tc: {
+          label: 'Tớ / Cậu',
+          me: 'tớ',
+          meCap: 'Tớ',
+          you: 'cậu',
+          youCap: 'Cậu',
+          lines: [
+            'Hãy cậu cho tớ cơ hội nhé...',
+            'Tớ nghiêm túc muốn trở thành một phần trong cuộc sống của cậu.',
+            'Tớ sẽ nỗ lực để được bên cạnh cậu!',
+            'Không lý do.',
+            'Chúng ta đã làm xong phần khó nhất đó chính là tìm thấy nhau trong hàng triệu người.',
+            'Bây giờ thì hãy làm điều dễ nhất là đừng bao giờ mất nhau.',
+            'Tớ thích cậu. ♡',
+          ],
+        },
+      };
+
+      let currentPronounKey = 'ae';
+
+      function getPronounSet() {
+        return PRONOUN_SETS[currentPronounKey] || PRONOUN_SETS.ae;
+      }
 
       function getLetterText() {
-        return LETTER_LINES.join('\n');
+        return getPronounSet().lines.join('\n');
       }
 
       // --- 2. Hiệu ứng gõ chữ từng dòng trên lá thư ---
@@ -557,6 +652,26 @@
         };
         step();
       }
+
+      function applyPronouns() {
+        const p = getPronounSet();
+        document.getElementById('pronoun-label').textContent = p.label;
+        document.getElementById('intro-me').textContent = p.me;
+        document.getElementById('intro-you').textContent = p.you;
+        document.querySelectorAll('.pron-me').forEach((el) => { el.textContent = p.me; });
+        document.querySelectorAll('.pron-me-cap').forEach((el) => { el.textContent = p.meCap; });
+        document.querySelectorAll('.pron-you').forEach((el) => { el.textContent = p.you; });
+        document.querySelectorAll('.pron-you-cap').forEach((el) => { el.textContent = p.youCap; });
+
+        if (letterEl.textContent.trim()) {
+          renderInstantLetter();
+        }
+      }
+
+      document.getElementById('pronoun-toggle').addEventListener('click', () => {
+        currentPronounKey = currentPronounKey === 'ae' ? 'tc' : 'ae';
+        applyPronouns();
+      });
 
       // --- 3. Cánh hoa rơi ---
       const petalLayer = document.getElementById('petal-layer');
@@ -623,7 +738,6 @@
       let musicInterval = null;
       let isPlayingMusic = false;
 
-      // Hợp âm piano dịu nhẹ (Cmaj7 -> Am7 -> Fmaj7 -> G6)
       const CHORDS = [
         [261.63, 329.63, 392.0, 493.88],
         [220.0, 261.63, 329.63, 392.0],
@@ -704,9 +818,7 @@
       document.getElementById('instant-read-btn').addEventListener('click', renderInstantLetter);
       document.getElementById('replay-letter-btn').addEventListener('click', startTypingLetter);
 
-      document.getElementById('copy-letter-btn').addEventListener('click', () => {
-        const text = getLetterText();
-        const statusEl = document.getElementById('copy-status');
+      function copyToClipboard(text) {
         try {
           const temp = document.createElement('textarea');
           temp.value = text;
@@ -715,22 +827,34 @@
           temp.style.left = '-9999px';
           document.body.appendChild(temp);
           temp.select();
-          document.execCommand('copy');
+          const ok = document.execCommand('copy');
           document.body.removeChild(temp);
-          statusEl.textContent = 'Đã sao chép ♡';
+          return ok;
         } catch (err) {
-          statusEl.textContent = 'Không thể sao chép';
+          return false;
         }
+      }
+
+      document.getElementById('copy-letter-btn').addEventListener('click', () => {
+        const statusEl = document.getElementById('copy-status');
+        statusEl.textContent = copyToClipboard(getLetterText()) ? 'Đã sao chép ♡' : 'Không thể sao chép';
         setTimeout(() => {
           statusEl.textContent = '';
         }, 2200);
       });
 
-      // --- 7. Mục 3: Câu hỏi cuối cùng (né nhẹ nhàng + pháo giấy/tim) ---
+      // --- 7. Mục 3: Câu hỏi cuối cùng + Gửi thông báo ---
       const maybeBtn = document.getElementById('maybe-btn');
       const maybeHint = document.getElementById('maybe-hint');
       const yesBtn = document.getElementById('yes-btn');
       const acceptedBox = document.getElementById('accepted-box');
+      const replyNameInput = document.getElementById('reply-name');
+      const replyMessageInput = document.getElementById('reply-message');
+      const deliveryStatus = document.getElementById('delivery-status');
+      const deliveryStatusText = document.getElementById('delivery-status-text');
+      const deliveryFallbackActions = document.getElementById('delivery-fallback-actions');
+      const copyReplyBtn = document.getElementById('copy-reply-btn');
+      const mailtoReplyLink = document.getElementById('mailto-reply-link');
 
       const TEASE_MESSAGES = [
         'Hihi, nút này hơi ngại một chút, thử bấm nút hồng bên cạnh xem nhé ♡',
@@ -783,13 +907,152 @@
         }
       }
 
-      yesBtn.addEventListener('click', () => {
+      function buildReplySummary(payload) {
+        return [
+          'Phản hồi: ĐỒNG Ý ♡',
+          `Tên/Biệt danh: ${payload.name || '(không nhập)'}`,
+          `Lời nhắn: ${payload.message || '(không nhập)'}`,
+          `Xưng hô: ${payload.pronounLabel}`,
+          `Thời gian: ${payload.timestamp}`,
+          `Trang: ${payload.pageUrl}`,
+        ].join('\n');
+      }
+
+      function setDeliveryUI(state, message, summaryText) {
+        deliveryStatus.classList.remove('hidden', 'bg-amber-50', 'border-amber-300', 'text-amber-900', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+
+        if (state === 'sending') {
+          deliveryStatus.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+          deliveryFallbackActions.classList.add('hidden');
+        } else if (state === 'success') {
+          deliveryStatus.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+          deliveryFallbackActions.classList.add('hidden');
+        } else {
+          deliveryStatus.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+          deliveryFallbackActions.classList.remove('hidden');
+
+          const subject = encodeURIComponent('Phản hồi thiệp: ĐỒNG Ý ♡');
+          const body = encodeURIComponent(summaryText);
+          const to = encodeURIComponent(NOTIFICATION_CONFIG.fallbackEmail || '');
+          mailtoReplyLink.href = `mailto:${to}?subject=${subject}&body=${body}`;
+          copyReplyBtn.onclick = () => {
+            copyReplyBtn.textContent = copyToClipboard(summaryText) ? 'Đã sao chép ✓' : 'Không thể sao chép';
+            setTimeout(() => {
+              copyReplyBtn.textContent = 'Sao chép nội dung phản hồi';
+            }, 2200);
+          };
+        }
+
+        deliveryStatusText.textContent = message;
+      }
+
+      async function sendAcceptanceNotification(payload) {
+        const endpoint = (NOTIFICATION_CONFIG.endpoint || '').trim();
+        if (!endpoint) {
+          return { ok: false, reason: 'missing_endpoint' };
+        }
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), NOTIFICATION_CONFIG.timeoutMs || 9000);
+
+        try {
+          let fetchOptions;
+          if (NOTIFICATION_CONFIG.provider === 'web3forms') {
+            fetchOptions = {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                access_key: NOTIFICATION_CONFIG.web3formsAccessKey || '',
+                subject: 'Phản hồi thiệp: ĐỒNG Ý ♡',
+                from_name: payload.name || 'Người nhận thiệp',
+                message: buildReplySummary(payload),
+              }),
+              signal: controller.signal,
+            };
+          } else if (NOTIFICATION_CONFIG.provider === 'webhook') {
+            fetchOptions = {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+              signal: controller.signal,
+            };
+          } else {
+            // Mặc định: Formspree
+            fetchOptions = {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                response: 'ACCEPTED',
+                name: payload.name || '(không nhập)',
+                message: payload.message || '(không nhập)',
+                pronoun: payload.pronounLabel,
+                timestamp: payload.timestamp,
+                pageUrl: payload.pageUrl,
+              }),
+              signal: controller.signal,
+            };
+          }
+
+          const res = await fetch(endpoint, fetchOptions);
+          if (!res.ok) {
+            return { ok: false, reason: `http_${res.status}` };
+          }
+          return { ok: true };
+        } catch (err) {
+          return { ok: false, reason: 'network_error' };
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      let isSubmittingYes = false;
+
+      yesBtn.addEventListener('click', async () => {
+        if (isSubmittingYes) return;
+        isSubmittingYes = true;
+        yesBtn.disabled = true;
+
+        const payload = {
+          accepted: true,
+          name: (replyNameInput.value || '').trim(),
+          message: (replyMessageInput.value || '').trim(),
+          pronounLabel: getPronounSet().label,
+          timestamp: new Date().toISOString(),
+          pageUrl: window.location.href,
+        };
+        const summaryText = buildReplySummary(payload);
+
         acceptedBox.classList.remove('hidden');
         maybeBtn.classList.add('hidden');
         maybeHint.textContent = '';
         yesBtn.textContent = 'Đã đồng ý ♡';
         launchConfettiAndHearts();
         burstPetals(20);
+
+        setDeliveryUI('sending', 'Đang gửi thông báo phản hồi...', summaryText);
+        const result = await sendAcceptanceNotification(payload);
+
+        if (result.ok) {
+          setDeliveryUI('success', 'Đã gửi thông báo thành công về cho người gửi ♡', summaryText);
+          replyNameInput.disabled = true;
+          replyMessageInput.disabled = true;
+        } else if (result.reason === 'missing_endpoint') {
+          setDeliveryUI(
+            'fallback',
+            'Chưa cấu hình endpoint nhận thông báo (NOTIFICATION_CONFIG.endpoint). Bạn có thể sao chép hoặc mở mailto để gửi thủ công.',
+            summaryText
+          );
+          yesBtn.disabled = false;
+          isSubmittingYes = false;
+        } else {
+          setDeliveryUI(
+            'fallback',
+            'Gửi tự động chưa thành công (lỗi mạng hoặc endpoint). Bạn có thể sao chép hoặc mở mailto để gửi thủ công.',
+            summaryText
+          );
+          yesBtn.disabled = false;
+          isSubmittingYes = false;
+        }
       });
 
       // --- 8. Reveal khi cuộn tới ---
@@ -810,71 +1073,9 @@
       document.querySelectorAll('.reveal').forEach((sec) => observer.observe(sec));
 
       // Khởi tạo ban đầu
+      applyPronouns();
       burstPetals(8);
     })();
   </script>
-      <!-- Đặt trong phần nội dung lá thư / cuối trang -->
-<div id="reply-box" style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
-  <input
-    id="crush-name"
-    type="text"
-    placeholder="Tên hoặc biệt danh của bạn (không bắt buộc)"
-    style="padding: 10px 12px; border-radius: 10px; border: 1px solid #ddd;"
-  />
-  <textarea
-    id="crush-note"
-    rows="2"
-    placeholder="Nhắn thêm vài chữ nếu muốn..."
-    style="padding: 10px 12px; border-radius: 10px; border: 1px solid #ddd;"
-  ></textarea>
-  <button id="btn-agree" type="button" style="padding: 12px 18px; border-radius: 12px; cursor: pointer;">
-    Đồng ý
-  </button>
-  <p id="reply-status" style="margin: 0; font-size: 14px;"></p>
-</div>
-
-<script>
-  const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpbddja"; // Thay YOUR_FORM_ID bằng mã form của bạn
-  const btnAgree = document.getElementById("btn-agree");
-  const statusEl = document.getElementById("reply-status");
-
-  btnAgree.addEventListener("click", async () => {
-    const name = document.getElementById("crush-name").value.trim();
-    const note = document.getElementById("crush-note").value.trim();
-
-    const payload = {
-      choice: "DONG_Y",
-      name: name || "(không nhập)",
-      note: note || "(không nhắn thêm)",
-      page: window.location.href,
-      userAgent: navigator.userAgent,
-      time: new Date().toISOString()
-    };
-
-    btnAgree.disabled = true;
-    statusEl.textContent = "Đang gửi phản hồi...";
-
-    try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload)
-      });
-
-      if (!res.ok) throw new Error("Gửi không thành công");
-
-      statusEl.textContent = "Đã gửi phản hồi thành công. Cảm ơn bạn!";
-    } catch (err) {
-      // Dự phòng: mở sẵn email soạn tay nếu request bị chặn
-      const subject = encodeURIComponent("Phản hồi: Đồng ý");
-      const body = encodeURIComponent(`Lựa chọn: Đồng ý\nTên: ${payload.name}\nLời nhắn: ${payload.note}`);
-      statusEl.innerHTML = `Không gửi tự động được. Bạn có thể <a href="mailto:kinn280405@gmail.com?subject=${subject}&body=${body}">gửi qua email</a>.`;
-      btnAgree.disabled = false;
-    }
-  });
-</script>
 </body>
 </html>
